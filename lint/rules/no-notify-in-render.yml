@@ -1,0 +1,15 @@
+id: no-notify-in-render
+language: rust
+severity: error
+message: '`render` 안에서 `notify` 를 부르면 다시 그리기가 끝없이 반복됩니다. 상태를 바꾸는 이벤트 핸들러에서 부릅니다.'
+note: .claude/rules/rust-gpui-view/02-render-and-style.md
+rule:
+  pattern: $CX.notify()
+  inside:
+    stopBy: end
+    kind: function_item
+    has: { field: name, regex: '^render$' }
+  not:
+    inside:
+      stopBy: { kind: function_item }
+      kind: closure_expression

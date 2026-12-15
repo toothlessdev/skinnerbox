@@ -1,0 +1,30 @@
+id: max-element-nesting
+language: rust
+severity: error
+message: '요소 트리가 `.child(...)` 안으로 네 단 넘게 들어갔습니다. 안쪽 덩어리를 `render_*` 메서드나 컴포넌트로 빼서 이름을 붙입니다.'
+note: .claude/rules/rust-gpui-view/02-render-and-style.md
+utils:
+  child-call:
+    kind: call_expression
+    has: { field: function, regex: '\.(child|children)$' }
+  inside-child-argument:
+    inside:
+      stopBy: end
+      kind: arguments
+      inside: { matches: child-call }
+rule:
+  matches: child-call
+  inside:
+    stopBy: end
+    kind: arguments
+    inside:
+      matches: child-call
+      inside:
+        stopBy: end
+        kind: arguments
+        inside:
+          matches: child-call
+          inside:
+            stopBy: end
+            kind: arguments
+            inside: { matches: child-call }

@@ -1,0 +1,7 @@
+id: prefer-flex-helpers
+valid:
+  - 'fn f() { v_flex().gap_2().child(label) }'
+  - 'fn f() { div().size_full().child(label) }'
+invalid:
+  - 'fn f() { div().flex().flex_col().child(label) }'
+  - 'fn f() { div().flex() }'

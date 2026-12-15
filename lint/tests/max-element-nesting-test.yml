@@ -1,0 +1,8 @@
+id: max-element-nesting
+valid:
+  - 'fn f() { v_flex().child(header).child(h_flex().child(a).child(b)) }'
+  - 'fn f() { v_flex().child(v_flex().child(h_flex().child(label))) }'
+  - 'fn f() { a.child(x).child(y).child(z).child(w) }'
+invalid:
+  - 'fn f() { v_flex().child(v_flex().child(h_flex().child(div().child(label)))) }'
+  - 'fn f() { v_flex().child(v_flex().children(items.iter().map(|item| h_flex().child(div().child(item))))) }'

@@ -1,0 +1,11 @@
+id: prefer-flex-helpers
+language: rust
+severity: error
+message: '`div().flex()` 대신 가로 배치는 `h_flex()`, 세로 배치는 `v_flex()` 를 씁니다. 의미가 있는 영역은 `skinnerbox_ui::semantic` 의 요소를 씁니다.'
+note: .claude/rules/rust-gpui-view/02-render-and-style.md
+files:
+  - crates/**/*.rs
+ignores:
+  - crates/ui/src/semantic.rs
+rule:
+  pattern: div().flex()
