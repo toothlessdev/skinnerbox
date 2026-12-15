@@ -1,0 +1,16 @@
+[package]
+name = "skinnerbox-session-run"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+gpui.workspace = true
+futures.workspace = true
+serde_json.workspace = true
+skinnerbox-domain.workspace = true
+skinnerbox-ui.workspace = true
+
+[lints]
+workspace = true

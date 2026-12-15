@@ -7,6 +7,7 @@ members = [
     "crates/cli",
     "crates/features/graph-update",
     "crates/features/graph-view",
+    "crates/features/session-run",
     "xtask",
 ]
 
@@ -20,11 +21,13 @@ anyhow = "1"
 gpui = "0.3.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+futures = "0.3"
 unicode-segmentation = "1"
 pulldown-cmark = { version = "0.13", default-features = false }
 skinnerbox-domain = { path = "crates/domain" }
 skinnerbox-ui = { path = "crates/ui" }
 skinnerbox-graph-view = { path = "crates/features/graph-view" }
+skinnerbox-session-run = { path = "crates/features/session-run" }
 skinnerbox-graph-update = { path = "crates/features/graph-update" }
 
 [workspace.lints.rust]
