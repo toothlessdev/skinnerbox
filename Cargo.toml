@@ -3,6 +3,7 @@ resolver = "3"
 # Add each feature crate as "crates/features/<domain>-<verb>".
 members = [
     "crates/domain",
+    "crates/cli",
     "crates/features/graph-update",
     "xtask",
 ]

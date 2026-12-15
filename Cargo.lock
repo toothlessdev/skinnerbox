@@ -82,6 +82,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "skinnerbox-cli"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "skinnerbox-domain",
+ "skinnerbox-graph-update",
+]
+
+[[package]]
 name = "skinnerbox-domain"
 version = "0.1.0"
 dependencies = [

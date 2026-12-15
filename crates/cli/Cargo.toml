@@ -1,0 +1,17 @@
+[package]
+name = "skinnerbox-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "skinnerbox-graph"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+skinnerbox-domain.workspace = true
+skinnerbox-graph-update.workspace = true
+
+[lints]
+workspace = true
