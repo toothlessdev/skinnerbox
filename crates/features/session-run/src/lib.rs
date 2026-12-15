@@ -3,5 +3,6 @@
 
 pub mod components;
 mod services;
+pub mod views;
 
 pub use services::agent_claude_impl::AgentClaudeImpl;
