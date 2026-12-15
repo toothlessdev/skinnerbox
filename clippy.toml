@@ -1,0 +1,9 @@
+# max-params (self counts as a parameter)
+too-many-arguments-threshold = 4
+# max-lines-per-function
+too-many-lines-threshold = 80
+# complexity. Clippy's score runs lower than ESLint's cyclomatic count for the same function.
+cognitive-complexity-threshold = 10
+# max-depth 2 inside an impl method. Clippy counts the impl and fn blocks too,
+# so a free function gets one more level.
+excessive-nesting-threshold = 4

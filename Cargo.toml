@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+# Add each feature crate as "crates/features/<domain>-<verb>".
+members = [
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+# max-lines-per-function, complexity, max-depth (thresholds in clippy.toml)
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+excessive_nesting = "warn"
+# no-else-after-exit, no-negated-condition
+redundant_else = "warn"
+needless_return = "warn"
+if_not_else = "warn"
+# switch-exhaustiveness-check: a new enum variant must break every match
+wildcard_enum_match_arm = "warn"
+match_wildcard_for_single_variants = "warn"
+# no-nested-function-declaration
+items_after_statements = "warn"
+# no-collection-building-reduce, prefer-standard-search-api
+unnecessary_fold = "warn"
+search_is_some = "warn"
+manual_find = "warn"
