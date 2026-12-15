@@ -1,0 +1,16 @@
+id: no-negative-boolean-name
+language: rust
+severity: error
+message: 부정형 이름입니다. 긍정형으로 짓고 필요한 곳에서 `!` 로 뒤집습니다.
+note: .claude/rules/code-readability/02-flow-and-conditions.md
+rule:
+  regex: '^(is|has|can|should|was|were|will|does|did|are)_(not|no|non)_'
+  any:
+    - kind: identifier
+      inside: { kind: let_declaration, field: pattern }
+    - kind: identifier
+      inside: { kind: parameter, field: pattern }
+    - kind: identifier
+      inside: { kind: function_item, field: name }
+    - kind: field_identifier
+      inside: { kind: field_declaration, field: name }

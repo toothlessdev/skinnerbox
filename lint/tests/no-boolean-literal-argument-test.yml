@@ -1,0 +1,9 @@
+id: no-boolean-literal-argument
+valid:
+  - 'fn f() { node.set_expanded(true); }'
+  - 'fn f() { let x = Some(false); }'
+  - 'fn f() { assert_eq!(a, true); }'
+  - 'fn f() { let ignoring_other_apps = true; cx.activate(ignoring_other_apps); }'
+invalid:
+  - 'fn f() { cx.activate(true); }'
+  - 'fn f() { render_node(node, false); }'

@@ -1,0 +1,10 @@
+id: no-negative-boolean-name
+valid:
+  - 'fn f() { let is_paid = true; }'
+  - 'fn notice() {}'
+  - 'struct S { is_open: bool }'
+invalid:
+  - 'fn f() { let is_not_paid = true; }'
+  - 'fn has_no_children(&self) -> bool { true }'
+  - 'struct S { is_non_empty: bool }'
+  - 'fn f(should_not_retry: bool) {}'

@@ -1,0 +1,12 @@
+id: no-vague-name
+valid:
+  - 'fn load_sessions() {}'
+  - 'fn f() { let response = 1; }'
+  - 'fn on_click() {}'
+  - 'impl EntityInputHandler for TextInput { fn replace_and_mark_text_in_range(&mut self) {} }'
+invalid:
+  - 'fn handle() {}'
+  - 'fn load_and_render() {}'
+  - 'impl TextInput { fn load_and_render(&self) {} }'
+  - 'fn f() { let res = 1; }'
+  - 'fn f(flag: bool) {}'

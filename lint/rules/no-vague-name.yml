@@ -1,0 +1,20 @@
+id: no-vague-name
+language: rust
+severity: warning
+message: 뜻이 넓은 이름입니다. 무엇을 하는지, 무엇을 담는지 드러나게 짓습니다.
+note: .claude/rules/code-readability/03-names-and-interfaces.md
+rule:
+  any:
+    - kind: identifier
+      regex: '^(handle|process|helper)$|^[a-z][a-z0-9]*_and_[a-z]'
+      inside:
+        kind: function_item
+        field: name
+        # Trait methods keep the trait's names.
+        not:
+          inside: { kind: impl_item, has: { field: trait, kind: type_identifier }, stopBy: end }
+    - kind: identifier
+      regex: '^(res|flag)$'
+      any:
+        - inside: { kind: let_declaration, field: pattern }
+        - inside: { kind: parameter, field: pattern }

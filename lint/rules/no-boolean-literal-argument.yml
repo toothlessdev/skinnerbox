@@ -1,0 +1,15 @@
+id: no-boolean-literal-argument
+language: rust
+severity: warning
+message: 호출부에서 `true` · `false` 의 뜻을 알 수 없습니다. 이름 붙은 변수, enum, 별도 함수로 뜻을 드러냅니다.
+note: .claude/rules/code-readability/03-names-and-interfaces.md
+rule:
+  kind: boolean_literal
+  inside:
+    kind: arguments
+    inside:
+      kind: call_expression
+      not:
+        has:
+          field: function
+          regex: '(^|[.:])(set_\w+|with_\w+|toggle\w*|on_\w+|Some|Ok|Err)$'
