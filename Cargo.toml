@@ -2,6 +2,7 @@
 resolver = "3"
 # Add each feature crate as "crates/features/<domain>-<verb>".
 members = [
+    "crates/domain",
     "xtask",
 ]
 
@@ -9,6 +10,11 @@ members = [
 version = "0.1.0"
 edition = "2024"
 publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+skinnerbox-domain = { path = "crates/domain" }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
