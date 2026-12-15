@@ -2301,6 +2301,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "skinnerbox-project-view"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "gpui",
+ "serde_json",
+ "skinnerbox-domain",
+ "skinnerbox-ui",
+]
+
+[[package]]
 name = "skinnerbox-session-run"
 version = "0.1.0"
 dependencies = [

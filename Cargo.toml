@@ -7,6 +7,7 @@ members = [
     "crates/cli",
     "crates/features/graph-update",
     "crates/features/graph-view",
+    "crates/features/project-view",
     "crates/features/session-run",
     "xtask",
 ]
@@ -29,6 +30,7 @@ skinnerbox-ui = { path = "crates/ui" }
 skinnerbox-graph-view = { path = "crates/features/graph-view" }
 skinnerbox-session-run = { path = "crates/features/session-run" }
 skinnerbox-graph-update = { path = "crates/features/graph-update" }
+skinnerbox-project-view = { path = "crates/features/project-view" }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
