@@ -6,3 +6,5 @@ mod services;
 pub mod views;
 
 pub use services::agent_claude_impl::AgentClaudeImpl;
+pub use views::chat_target::ChatTarget;
+pub use views::session_chat_view::{SessionChatEvent, SessionChatView};
