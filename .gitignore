@@ -1,0 +1,4 @@
+/target
+.omc/
+# graph.json links local Claude session ids
+.skinnerbox/
