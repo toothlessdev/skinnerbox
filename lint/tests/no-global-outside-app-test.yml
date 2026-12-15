@@ -1,0 +1,5 @@
+id: no-global-outside-app
+valid:
+  - 'fn f(cx: &App) { let theme = cx.global::<Theme>(); }'
+invalid:
+  - 'fn f(cx: &mut App) { cx.set_global(Theme::default()); }'

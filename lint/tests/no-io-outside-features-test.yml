@@ -1,0 +1,8 @@
+id: no-io-outside-features
+valid:
+  - 'use std::collections::HashMap;'
+  - 'fn f() { let x = std::mem::take(&mut v); }'
+invalid:
+  - 'use std::fs;'
+  - 'use std::{collections::HashMap, process::Command};'
+  - 'fn f() { let text = std::fs::read_to_string(path); }'

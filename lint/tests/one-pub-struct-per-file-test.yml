@@ -1,0 +1,7 @@
+id: one-pub-struct-per-file
+valid:
+  - 'pub struct NodeCard; struct Badge; impl NodeCard {} pub enum NodeCardEvent { Clicked }'
+  - 'pub struct NodeCard; mod tests { pub struct Fixture; }'
+invalid:
+  - 'pub struct NodeCard; impl NodeCard {} pub struct NodeCardProps;'
+  - 'pub struct A; struct Helper; pub(crate) struct B;'

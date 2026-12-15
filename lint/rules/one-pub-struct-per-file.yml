@@ -1,0 +1,15 @@
+id: one-pub-struct-per-file
+language: rust
+severity: error
+message: 파일 하나에 공개 struct(구현체)는 하나만 둡니다. 이 struct 는 자기 이름의 파일로 옮깁니다.
+note: .claude/rules/rust-gpui-architecture/02-files-and-names.md
+files:
+  - crates/**/*.rs
+rule:
+  kind: struct_item
+  has: { kind: visibility_modifier }
+  inside: { kind: source_file }
+  follows:
+    stopBy: end
+    kind: struct_item
+    has: { kind: visibility_modifier }

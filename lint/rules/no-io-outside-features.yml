@@ -1,0 +1,16 @@
+id: no-io-outside-features
+language: rust
+severity: error
+message: 파일 · 네트워크 · 프로세스 I/O 는 feature crate 의 `services` 모듈에서만 합니다.
+note: .claude/rules/rust-gpui-architecture/03-state-and-io.md
+files:
+  - crates/app/**/*.rs
+  - crates/domain/**/*.rs
+  - crates/ui/**/*.rs
+rule:
+  any:
+    - kind: scoped_identifier
+      regex: '^std::(fs|net|process)(::|$)'
+      not: { inside: { kind: scoped_identifier } }
+    - kind: use_declaration
+      regex: 'std::\{[^}]*\b(fs|net|process)\b'

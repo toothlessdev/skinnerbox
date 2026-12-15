@@ -1,0 +1,11 @@
+id: no-global-outside-app
+language: rust
+severity: error
+message: 전역 상태(`Global`)는 app crate 의 시작 코드에서만 등록합니다.
+note: .claude/rules/rust-gpui-architecture/03-state-and-io.md
+files:
+  - crates/**/*.rs
+ignores:
+  - crates/app/**
+rule:
+  pattern: $CX.set_global($$$ARGS)
