@@ -6,6 +6,7 @@ members = [
     "crates/ui",
     "crates/cli",
     "crates/features/graph-update",
+    "crates/features/graph-view",
     "xtask",
 ]
 
@@ -23,6 +24,7 @@ unicode-segmentation = "1"
 pulldown-cmark = { version = "0.13", default-features = false }
 skinnerbox-domain = { path = "crates/domain" }
 skinnerbox-ui = { path = "crates/ui" }
+skinnerbox-graph-view = { path = "crates/features/graph-view" }
 skinnerbox-graph-update = { path = "crates/features/graph-update" }
 
 [workspace.lints.rust]
