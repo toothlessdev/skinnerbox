@@ -1,0 +1,32 @@
+id: no-complex-condition
+language: rust
+severity: warning
+message: 조건이 3개 이상이거나 `&&` 와 `||` 가 섞였습니다. 의미 단위로 이름을 붙인 변수로 나눕니다.
+note: .claude/rules/code-readability/02-flow-and-conditions.md
+utils:
+  logical:
+    kind: binary_expression
+    has: { field: operator, regex: '^(&&|\|\|)$' }
+  has-and:
+    any:
+      - has: { field: operator, regex: '^&&$' }
+      - has:
+          stopBy: { any: [{ kind: closure_expression }, { kind: call_expression }] }
+          kind: binary_expression
+          has: { field: operator, regex: '^&&$' }
+  has-or:
+    any:
+      - has: { field: operator, regex: '^\|\|$' }
+      - has:
+          stopBy: { any: [{ kind: closure_expression }, { kind: call_expression }] }
+          kind: binary_expression
+          has: { field: operator, regex: '^\|\|$' }
+rule:
+  matches: logical
+  all:
+    - any:
+        - inside: { kind: if_expression, field: condition }
+        - inside: { kind: while_expression, field: condition }
+    - any:
+        - all: [{ matches: has-and }, { matches: has-or }]
+        - has: { field: left, matches: logical }

@@ -1,0 +1,13 @@
+id: no-negated-group
+language: rust
+severity: error
+message: 괄호 묶음 앞의 부정은 머릿속에서 풀어야 합니다. 드모르간으로 풀어 씁니다.
+note: .claude/rules/code-readability/02-flow-and-conditions.md
+rule:
+  kind: unary_expression
+  regex: '^!'
+  has:
+    kind: parenthesized_expression
+    has:
+      kind: binary_expression
+      has: { field: operator, regex: '^(&&|\|\|)$' }

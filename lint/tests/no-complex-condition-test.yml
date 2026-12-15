@@ -1,0 +1,10 @@
+id: no-complex-condition
+valid:
+  - 'fn f() { if is_open && is_paid {} }'
+  - 'fn f() { if items.iter().any(|i| i.a && i.b) || is_empty {} }'
+  - 'fn f() { let is_returnable = a && b || c; if is_returnable {} }'
+invalid:
+  - 'fn f() { if a && b || c {} }'
+  - 'fn f() { if (a || b) && c {} }'
+  - 'fn f() { if a && b && c {} }'
+  - 'fn f() { while a || b || c {} }'

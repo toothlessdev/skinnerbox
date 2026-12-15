@@ -1,0 +1,7 @@
+id: no-negated-group
+valid:
+  - 'fn f() { let ok = is_paid && !is_shipped; }'
+  - 'fn f() { let ok = !(a == b); }'
+invalid:
+  - 'fn f() { let ok = !(is_shipped || !is_paid); }'
+  - 'fn f() { if !(a && b) {} }'
