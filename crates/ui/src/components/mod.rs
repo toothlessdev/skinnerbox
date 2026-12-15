@@ -4,3 +4,4 @@ pub mod menu;
 pub mod menu_item;
 pub mod menu_trigger;
 pub mod pill;
+pub mod status_icon;
