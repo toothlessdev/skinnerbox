@@ -1,0 +1,14 @@
+id: no-side-effect-in-query-function
+language: rust
+severity: error
+message: 조회 · 계산 이름의 함수가 `&mut self` 를 받습니다. 상태를 바꾸지 않게 하거나, 바꾸는 일이 드러나는 이름으로 바꿉니다.
+note: .claude/rules/code-readability/03-names-and-interfaces.md
+rule:
+  kind: identifier
+  regex: '^(get|fetch|find|is|has|calculate)(_|$)'
+  inside:
+    kind: function_item
+    field: name
+    has:
+      field: parameters
+      has: { kind: self_parameter, regex: '^&\s*(''\w+\s+)?mut\s+self' }

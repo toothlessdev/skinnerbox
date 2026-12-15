@@ -1,0 +1,23 @@
+id: no-mutation-in-callback
+language: rust
+severity: error
+message: 값을 고르거나 바꾸는 iterator 콜백 안에서 상태를 바꾸지 않습니다. 반복문으로 옮기거나 `collect` 로 결과를 만듭니다.
+note: .claude/rules/code-readability/02-flow-and-conditions.md
+rule:
+  kind: closure_expression
+  inside:
+    kind: arguments
+    inside:
+      kind: call_expression
+      has:
+        field: function
+        regex: '\.(map|filter|filter_map|flat_map|find|find_map|any|all|position|take_while|skip_while|max_by_key|min_by_key)$'
+  has:
+    stopBy: end
+    any:
+      - kind: assignment_expression
+      - kind: compound_assignment_expr
+      - kind: call_expression
+        has:
+          field: function
+          regex: '\.(push|push_str|insert|remove|extend|clear|retain|truncate|pop)$'

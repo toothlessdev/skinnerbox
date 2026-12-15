@@ -1,0 +1,10 @@
+id: no-collection-building-reduce
+language: rust
+severity: error
+message: 컬렉션을 `fold` 로 조립하지 않습니다. `collect`, `extend` 나 일반 `for` 반복문으로 씁니다.
+note: .claude/rules/code-readability/02-flow-and-conditions.md
+rule:
+  pattern: $ITER.fold($INIT, $FOLD)
+constraints:
+  INIT:
+    regex: '^(Vec|HashMap|HashSet|BTreeMap|BTreeSet|VecDeque|String)::(new|with_capacity)\(|^vec!\['

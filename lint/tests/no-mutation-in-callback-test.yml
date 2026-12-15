@@ -1,0 +1,8 @@
+id: no-mutation-in-callback
+valid:
+  - 'fn f() { let ids: Vec<_> = xs.iter().map(|x| x.id).collect(); }'
+  - 'fn f() { for x in xs { seen.insert(x.id); } }'
+  - 'fn f() { xs.iter().for_each(|x| seen.insert(x.id)); }'
+invalid:
+  - 'fn f() { xs.iter().map(|x| { count += 1; x.id }); }'
+  - 'fn f() { xs.iter().filter(|x| seen.insert(x.id)); }'

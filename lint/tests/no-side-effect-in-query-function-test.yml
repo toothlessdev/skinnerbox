@@ -1,0 +1,7 @@
+id: no-side-effect-in-query-function
+valid:
+  - 'impl S { fn get_node(&self, id: u32) -> Node { todo!() } }'
+  - 'impl S { fn open_node(&mut self, id: u32) {} }'
+invalid:
+  - 'impl S { fn get_node(&mut self, id: u32) -> Node { todo!() } }'
+  - 'impl S { fn is_done(&mut self) -> bool { true } }'

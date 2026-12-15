@@ -1,0 +1,7 @@
+id: no-collection-building-reduce
+valid:
+  - 'fn f() { let total = xs.iter().fold(0, |sum, x| sum + x); }'
+  - 'fn f() { let ids: Vec<_> = xs.iter().map(|x| x.id).collect(); }'
+invalid:
+  - 'fn f() { let ids = xs.iter().fold(Vec::new(), |mut acc, x| { acc.push(x.id); acc }); }'
+  - 'fn f() { let m = xs.iter().fold(HashMap::new(), |mut m, x| { m.insert(x.id, x); m }); }'
