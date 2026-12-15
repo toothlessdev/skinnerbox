@@ -6,6 +6,7 @@ members = [
     "crates/ui",
     "crates/cli",
     "crates/features/graph-update",
+    "crates/features/graph-create",
     "crates/features/graph-view",
     "crates/features/project-view",
     "crates/features/session-run",
@@ -30,6 +31,7 @@ skinnerbox-ui = { path = "crates/ui" }
 skinnerbox-graph-view = { path = "crates/features/graph-view" }
 skinnerbox-session-run = { path = "crates/features/session-run" }
 skinnerbox-graph-update = { path = "crates/features/graph-update" }
+skinnerbox-graph-create = { path = "crates/features/graph-create" }
 skinnerbox-project-view = { path = "crates/features/project-view" }
 
 [workspace.lints.rust]
