@@ -4,3 +4,4 @@ pub mod components;
 mod services;
 
 pub use components::status_tone::status_tone;
+pub use components::task_node_detail::TaskNodeDetail;
