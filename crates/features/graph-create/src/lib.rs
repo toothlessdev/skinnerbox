@@ -2,4 +2,5 @@
 
 mod views;
 
+pub use views::task_create_view::{TaskCreateEvent, TaskCreateView};
 pub use views::task_draft::TaskDraft;
