@@ -1,0 +1,20 @@
+[package]
+name = "skinnerbox"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+skinnerbox-domain.workspace = true
+skinnerbox-graph-create.workspace = true
+skinnerbox-graph-update.workspace = true
+skinnerbox-graph-view.workspace = true
+skinnerbox-project-view.workspace = true
+skinnerbox-session-run.workspace = true
+skinnerbox-ui.workspace = true
+
+[lints]
+workspace = true
